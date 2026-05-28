@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OmniVox — Личный кабинет</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+
+<body>
+    <div class="video-bg">
+        <video src="/static/assets/halftone.mp4" autoplay muted loop playsinline></video>
+    </div>
+    <div id="toast-container"></div>
+
+    <div class="dash-page">
+
+        <!-- Греческая колонна-навигация -->
+        <nav class="column-nav" aria-label="Навигация">
+            <div class="nav-btns">
+                <!-- 🏛 Рабочее место -->
+                <a href="#workspace" class="nav-icon-btn active" id="nav-workspace" title="Рабочее место">🏛</a>
+                <!-- 👑 Подписка -->
+                <a href="#subscription" class="nav-icon-btn" id="nav-subscription" title="Подписка">👑</a>
+                <!-- ⚔ Аналитика -->
+                <a href="#analytics" class="nav-icon-btn" id="nav-analytics" title="Аналитика">⚔</a>
+            </div>
+        </nav>
+
+        <!-- Основной контент -->
+        <main class="dash-main">
+
+            <!-- Шапка -->
+            <header class="dash-header">
+                <h1>Добро пожаловать, <span class="accent" id="user-email-display">...</span></h1>
+                <div class="profile-wrap">
+                    <button class="profile-trigger" id="profile-trigger" aria-label="Профиль">👤</button>
+                    <div class="profile-dropdown panel" id="profile-dropdown">
+                        <div class="pd-info">
+                            <div class="pd-email" id="pd-email">—</div>
+                            <div class="pd-plan" id="pd-plan">Обычный план</div>
+                        </div>
+                        <button class="pd-item" id="pd-settings">⚙ Настройки</button>
+                        <button class="pd-item" id="pd-logout">🚪 Выйти</button>
+                    </div>
+                </div>
+            </header>
+
+            <div class="dash-grid">
+                <!-- Левая колонка -->
+                <div>
+
+                    <!-- РАБОЧЕЕ МЕСТО -->
+                    <section class="dash-section" id="workspace">
+                        <div class="dash-section-title">
+                            <span>Рабочее место</span>
+                            <span id="reviews-count" style="font-size:0.8rem;color:var(--metallic);font-weight:400;"></span>
+                        </div>
+
+                        <div class="reviews-filters">
+                            <select id="filter-platform">
+                                <option value="">Все платформы</option>
+                                <option value="yandex">Яндекс.Карты</option>
+                                <option value="2gis">2GIS</option>
+                                <option value="google">Google Maps</option>
+                                <option value="ozon">Ozon</option>
+                            </select>
+                            <select id="filter-sort">
+                                <option value="new">Сначала новые</option>
+                                <option value="rating_desc">Высокий рейтинг</option>
+                                <option value="rating_asc">Низкий рейтинг</option>
+                            </select>
+                            <select id="filter-min-rating">
+                                <option value="">Любой рейтинг</option>
+                                <option value="1">От 1★</option>
+                                <option value="2">От 2★</option>
+                                <option value="3">От 3★</option>
+                                <option value="4">От 4★</option>
+                                <option value="5">5★</option>
+                            </select>
+                        </div>
+
+                        <div id="reviews-list">
+                            <div class="empty-state">
+                                <div class="empty-icon">📭</div>
+                                <div>Подключите платформу, чтобы увидеть отзывы</div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- АНАЛИТИКА РЕЙТИНГА -->
+                    <section class="dash-section" id="analytics">
+                        <div class="dash-section-title">Аналитика рейтинга</div>
+                        <div class="rating-chart-panel panel">
+                            <div class="rating-chart-wrap">
+                                <canvas id="rating-chart"></canvas>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ПРЕМИУМ: тональность + отчёт -->
+                    <section class="dash-section" id="premium-analytics" style="display:none;">
+                        <div class="dash-section-title">Анализ тональности</div>
+                        <div class="chart-panel panel" style="margin-bottom:16px;">
+                            <div class="chart-canvas-wrap">
+                                <canvas id="sentiment-chart"></canvas>
+                            </div>
+                            <div class="chart-legend">
+                                <span><span class="legend-dot" style="background:#2e7d5b;"></span>Позитивные</span>
+                                <span><span class="legend-dot" style="background:#b3403a;"></span>Негативные</span>
+                                <span><span class="legend-dot" style="background:#7f8c8d;"></span>Нейтральные</span>
+                            </div>
+                        </div>
+                        <div class="panel" style="padding:20px;">
+                            <div class="dash-section-title" style="margin-bottom:12px;">Отчёт по жалобам</div>
+                            <button class="btn primary" id="gen-report-btn">Сгенерировать отчёт</button>
+                            <div class="report-block" id="report-block"></div>
+                        </div>
+                    </section>
+
+                </div>
+
+                <!-- Правая колонка -->
+                <div>
+
+                    <!-- ИНТЕГРАЦИИ -->
+                    <section class="dash-section">
+                        <div class="dash-section-title">Интеграции</div>
+                        <div class="integrations-panel panel">
+                            <button class="add-integration-btn" id="add-integration-btn" title="Добавить платформу">＋</button>
+
+                            <div class="add-integration-form" id="add-integration-form">
+                                <select id="int-platform">
+                                    <option value="yandex">Яндекс.Карты</option>
+                                    <option value="2gis">2GIS</option>
+                                    <option value="google">Google Maps</option>
+                                    <option value="ozon">Ozon</option>
+                                </select>
+                                <input type="url" id="int-url" placeholder="Вставьте ссылку на вашу точку">
+                                <div class="form-btns">
+                                    <button class="btn primary sm" id="int-submit-btn">Подключить</button>
+                                    <button class="btn sm" id="int-cancel-btn">Отмена</button>
+                                </div>
+                            </div>
+
+                            <div class="connected-grid" id="connected-grid"></div>
+                        </div>
+                    </section>
+
+                    <!-- ПОДПИСКА -->
+                    <section class="dash-section" id="subscription">
+                        <div class="dash-section-title">Подписка</div>
+                        <div class="premium-panel panel" id="subscription-panel">
+                            <!-- Заполняется JS в зависимости от роли -->
+                        </div>
+                    </section>
+
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/js/api.js"></script>
+    <script src="/static/js/dashboard.js"></script>
+</body>
+
+</html>

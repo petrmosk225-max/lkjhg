@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OmniVox — мониторинг отзывов на всех платформах</title>
+    <meta name="description" content="AI-аналитика отзывов из Яндекс.Карт, Google Maps, 2GIS, Ozon. Автоответы через Groq AI.">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Полутон-видео фон (инвертированный) -->
+    <div class="video-bg">
+        <video src="/static/assets/halftone.mp4" autoplay muted loop playsinline></video>
+    </div>
+
+    <!-- Toast контейнер -->
+    <div id="toast-container"></div>
+
+    <div class="landing-wrap">
+
+        <div class="landing-logo">OmniVox</div>
+
+        <!-- Герой + боли -->
+        <div class="landing-hero">
+            <h1>Узнайте, что пишут о вас клиенты — на всех платформах сразу</h1>
+            <p class="lead">
+                Вы теряете часы, вручную обходя Яндекс.Карты, 2GIS, Google и Ozon.<br> OmniVox собирает всё в одном месте и отвечает за вас с помощью AI.
+            </p>
+
+            <div class="pain-grid">
+                <div class="pain-card panel">
+                    <h3>Разрозненные источники</h3>
+                    <p>Отзывы разбросаны по 5+ платформам. Вы узнаёте о негативе последним.</p>
+                </div>
+                <div class="pain-card panel">
+                    <h3>Нет времени отвечать</h3>
+                    <p>AI генерирует вежливый ответ за секунды — вам остаётся только нажать «Отправить».</p>
+                </div>
+                <div class="pain-card panel">
+                    <h3>Нет аналитики</h3>
+                    <p>График тональности покажет, когда и почему растёт негатив.</p>
+                </div>
+            </div>
+
+            <div class="landing-cta">
+                <a href="/auth" class="btn primary pulse">Начать бесплатно →</a>
+                <a href="#beta" class="btn">Запросить ранний доступ</a>
+            </div>
+        </div>
+
+        <!-- Финальный блок с формой -->
+        <div class="landing-final" id="beta">
+            <h2>Запросите ранний доступ</h2>
+            <div class="panel">
+                <form id="beta-form">
+                    <input type="email" id="beta-email" placeholder="Ваш рабочий email" required>
+                    <button type="submit" class="btn primary" style="width:100%;justify-content:center;">
+            Запросить доступ
+          </button>
+                </form>
+                <p style="margin-top:12px;"><small>Не спамим. Не передаём email третьим лицам.</small></p>
+            </div>
+        </div>
+
+        <footer class="site-footer">
+            © OmniVox 2026 — Анализируй. Отвечай. Расти.
+        </footer>
+
+    </div>
+
+    <script src="/static/js/landing.js"></script>
+</body>
+
+</html>
